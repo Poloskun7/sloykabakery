@@ -39,6 +39,7 @@ Future<void> _initialize() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await Hive.initFlutter();
   await Hive.openBox<MenuData>('menuDataBox');
+  await Hive.openBox<dynamic>('CafesBox');
   final favorites = await Hive.openBox<dynamic>('favoritesBox');
   FavoritesRepo(favorites).read();
 }

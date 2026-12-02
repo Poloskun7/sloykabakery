@@ -1,13 +1,21 @@
-import 'package:flutter/material.dart';
-import 'package:sloykabakery/core/widgets/refreshable_list.dart';
 import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:sloykabakery/core/exceptions.dart';
+import 'package:sloykabakery/core/widgets/refreshable_list.dart';
 import 'package:sloykabakery/features/menu/presentation/view_models/menu_view_model.dart';
 import 'package:sloykabakery/features/menu/domain/menu_data.dart';
+import 'package:sloykabakery/features/cafes/data/repositories/cafe_repo.dart';
+import 'package:sloykabakery/features/cafes/domain/cafe.dart';
+import 'package:sloykabakery/features/cafes/presentation/providers/cafes_repo_provider.dart';
+import 'package:sloykabakery/features/cafes/presentation/providers/cafes_provider.dart';
 import '../testing/fakes/mock_menu_data_repo.dart';
 import '../testing/models/test_menu_data.dart';
+import '../testing/models/test_cafe.dart';
+
+class MockCafeRepo extends Mock implements CafeRepo {}
 
 void main() {
   test(
@@ -43,6 +51,40 @@ void main() {
       verify(() => repo.getMenuData(allowCache: false)).called(2);
     },
   );
+
+  test(
+    'Cafe refresh keeps previous data on error and can retry successfully',
+    () async {
+      final repo = MockCafeRepo();
+      final data = createTestCafes();
+      when(() => repo.getCafes()).thenAnswer((_) async => data);
+      final container = ProviderContainer(
+        overrides: [cafesRepoProvider.overrideWithValue(repo)],
+      );
+      addTearDown(container.dispose);
+      await container.read(cafesProvider.future);
+      final notifier = container.read(cafesProvider.notifier);
+      final response = Completer<List<Cafe>>();
+      when(
+        () => repo.getCafes(allowCache: false),
+      ).thenAnswer((_) => response.future);
+      final first = notifier.refresh();
+      expect(identical(first, notifier.refresh()), isTrue);
+      expect(container.read(cafesProvider).value, same(data));
+      final expectation = expectLater(
+        first,
+        throwsA(isA<NoInternetException>()),
+      );
+      response.completeError(const NoInternetException());
+      await expectation;
+      expect(container.read(cafesProvider).value, same(data));
+      when(() => repo.getCafes(allowCache: false)).thenAnswer((_) async => []);
+      await notifier.refresh();
+      expect(container.read(cafesProvider).value, isEmpty);
+      verify(() => repo.getCafes(allowCache: false)).called(2);
+    },
+  );
+
   testWidgets(
     'A short list supports pulling, shows an indicator and reports errors',
     (tester) async {
