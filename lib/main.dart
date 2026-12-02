@@ -37,6 +37,7 @@ void main() {
 Future<void> _initialize() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await Hive.initFlutter();
+  await Hive.openBox<MenuData>('menuDataBox');
 }
 
 class MyApp extends StatelessWidget {
