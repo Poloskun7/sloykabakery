@@ -1,5 +1,5 @@
 name: sloykabakery
-description: "A new Flutter project."
+description: "A bakery menu, favorites, and cafe finder for Saint Petersburg."
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -22,6 +22,7 @@ dependencies:
   dio: ^5.8.0+1
 
 dev_dependencies:
+  flutter_launcher_icons: ^0.14.3
   integration_test:
     sdk: flutter
   flutter_test:
@@ -56,4 +57,5 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: true
+  remove_alpha_ios: true
   image_path: assets/sloykabakery_logo.png
