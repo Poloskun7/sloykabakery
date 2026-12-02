@@ -11,9 +11,11 @@ The app uses Riverpod for state, GoRouter for navigation, Dio for API requests, 
 
 ## Screenshots
 
-These previews use sample data from the widget tests.
+The showcase, porridge details, and full breakfast list use photos and dishes from the bakery menu.
 
-<img src="docs/screenshots/showcase.png" alt="Sloyka showcase" width="240"> <img src="docs/screenshots/dish-details.png" alt="Dish details dialog" width="240">
+<img src="docs/screenshots/showcase.png" alt="Showcase featuring a salmon croissant" width="240">
+<img src="docs/screenshots/dish-details.png" alt="Milk porridge details" width="240">
+<img src="docs/screenshots/breakfast-section.png" alt="Full breakfast category" width="240">
 
 ## Run locally
 
