@@ -9,6 +9,7 @@ import 'core/routing/router.dart';
 import 'core/themes/theme.dart';
 import 'core/widgets/startup_app.dart';
 import 'features/cafes/domain/cafe.dart';
+import 'features/favorites/data/repositories/favorites_repo.dart';
 import 'features/menu/domain/category.dart';
 import 'features/menu/domain/menu_data.dart';
 import 'features/menu/domain/product.dart';
@@ -38,6 +39,8 @@ Future<void> _initialize() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await Hive.initFlutter();
   await Hive.openBox<MenuData>('menuDataBox');
+  final favorites = await Hive.openBox<dynamic>('favoritesBox');
+  FavoritesRepo(favorites).read();
 }
 
 class MyApp extends StatelessWidget {
