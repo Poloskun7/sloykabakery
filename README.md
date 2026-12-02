@@ -11,9 +11,20 @@ The app uses Riverpod for state, GoRouter for navigation, Dio for API requests, 
 
 ## Screenshots
 
-These previews use sample data from the widget tests.
-
-<img src="docs/screenshots/showcase.png" alt="Sloyka showcase" width="240"> <img src="docs/screenshots/dish-details.png" alt="Dish details dialog" width="240">
+<table>
+  <tr>
+    <th scope="col">Showcase</th>
+    <th scope="col">Full category</th>
+    <th scope="col">Dish details</th>
+    <th scope="col">Cafe map</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/showcase.png" alt="Showcase featuring a salmon croissant" width="220"></td>
+    <td><img src="docs/screenshots/breakfast-section.png" alt="Full breakfast category" width="220"></td>
+    <td><img src="docs/screenshots/dish-details.png" alt="Milk porridge details" width="220"></td>
+    <td><img src="docs/screenshots/cafes-map.png" alt="Cafe screen with a loaded Yandex map" width="220"></td>
+  </tr>
+</table>
 
 ## Run locally
 
