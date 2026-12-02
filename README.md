@@ -11,13 +11,16 @@ The app uses Riverpod for state, GoRouter for navigation, Dio for API requests, 
 
 ## Screenshots
 
-The showcase, porridge details, and full breakfast list use photos and dishes from the bakery menu.
-
 <table>
   <tr>
+    <th scope="col">Showcase</th>
+    <th scope="col">Full category</th>
+    <th scope="col">Dish details</th>
+  </tr>
+  <tr>
     <td><img src="docs/screenshots/showcase.png" alt="Showcase featuring a salmon croissant" width="220"></td>
-    <td><img src="docs/screenshots/dish-details.png" alt="Milk porridge details" width="220"></td>
     <td><img src="docs/screenshots/breakfast-section.png" alt="Full breakfast category" width="220"></td>
+    <td><img src="docs/screenshots/dish-details.png" alt="Milk porridge details" width="220"></td>
   </tr>
 </table>
 
