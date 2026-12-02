@@ -1,3 +1,6 @@
+import 'package:sloykabakery/features/cafes/domain/cafe.dart';
+import 'package:sloykabakery/features/cafes/presentation/providers/cafes_provider.dart';
+import 'package:sloykabakery/features/cafes/presentation/view_models/cafes_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mocktail/mocktail.dart';
@@ -27,6 +30,10 @@ void main() {
       ProviderScope(
         overrides: [
           menuDataRepoProvider.overrideWithValue(menu),
+          cafesProvider.overrideWith(_EmptyCafes.new),
+          cafeMapBuilderProvider.overrideWithValue(
+            (cafes, selected, resetVersion) => const SizedBox(),
+          ),
           favoritesRepoProvider.overrideWithValue(MemoryFavoritesRepo()),
         ],
         child: MaterialApp.router(theme: appTheme(), routerConfig: router),
@@ -58,4 +65,9 @@ void main() {
       expect(find.byType(FavoritesScreen), findsNothing);
     }
   });
+}
+
+class _EmptyCafes extends CafesViewModel {
+  @override
+  Future<List<Cafe>> build() async => [];
 }
