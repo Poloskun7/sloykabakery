@@ -8,6 +8,7 @@ environment:
   sdk: ^3.11.5
 
 dependencies:
+  cached_network_image: ^3.4.1
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8

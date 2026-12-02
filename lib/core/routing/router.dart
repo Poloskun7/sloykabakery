@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
-import 'routes.dart';
 import '../widgets/navigation.dart';
+import 'routes.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/menu/presentation/menu_screen.dart';
 import '../../features/cafes/presentation/cafes_screen.dart';
@@ -20,8 +20,15 @@ GoRouter createRouter() => GoRouter(
         ),
         GoRoute(
           path: Routes.menu,
-          pageBuilder: (_, state) =>
-              NoTransitionPage(key: state.pageKey, child: MenuScreen()),
+          pageBuilder: (_, state) => NoTransitionPage(
+            key: state.pageKey,
+            child: MenuScreen(
+              initialCategoryId: int.tryParse(
+                state.uri.queryParameters['category'] ?? '',
+              ),
+              autofocus: state.uri.queryParameters['search'] == 'true',
+            ),
+          ),
         ),
         GoRoute(
           path: Routes.cafes,
