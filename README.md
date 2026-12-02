@@ -9,6 +9,12 @@ Sloyka (Слойка) is a Flutter app for exploring a Saint Petersburg bakery m
 
 The app uses Riverpod for state, GoRouter for navigation, Dio for API requests, Hive for local storage, and WebView for the Yandex map.
 
+## Screenshots
+
+These previews use sample data from the widget tests.
+
+<img src="docs/screenshots/showcase.png" alt="Sloyka showcase" width="240"> <img src="docs/screenshots/dish-details.png" alt="Dish details dialog" width="240">
+
 ## Run locally
 
 Use Flutter **3.41.7**, the version pinned by CI. Android requires API 26 or later. iOS requires iOS 15 or later and Xcode with CocoaPods for local builds.
