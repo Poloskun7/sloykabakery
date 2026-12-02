@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:sloykabakery/core/widgets/refreshable_list.dart';
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -39,6 +41,36 @@ void main() {
       ).thenAnswer((_) async => data);
       await model.refresh();
       verify(() => repo.getMenuData(allowCache: false)).called(2);
+    },
+  );
+  testWidgets(
+    'A short list supports pulling, shows an indicator and reports errors',
+    (tester) async {
+      final response = Completer<void>();
+      var calls = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: RefreshableList(
+              onRefresh: () {
+                calls++;
+                return response.future;
+              },
+              children: const [SizedBox(height: 100, child: Text('Данные'))],
+            ),
+          ),
+        ),
+      );
+      await tester.drag(find.byType(ListView), const Offset(0, 400));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(calls, 1);
+      expect(find.byType(RefreshProgressIndicator), findsOneWidget);
+      expect(find.text('Данные'), findsOneWidget);
+      response.completeError(const NoInternetException());
+      await tester.pumpAndSettle();
+      expect(find.byType(SnackBar), findsOneWidget);
+      expect(find.text('Данные'), findsOneWidget);
     },
   );
 }
