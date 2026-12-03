@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+
 import '../../domain/cafe.dart';
 
 class LocalCafeSource {

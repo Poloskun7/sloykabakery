@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+
 import '../routing/routes.dart';
 import '../themes/colors.dart';
 import '../themes/dimens.dart';
@@ -20,7 +21,7 @@ class Navigation extends StatelessWidget {
           constraints: const BoxConstraints(
             maxWidth: AppDimens.contentMaxWidth,
           ),
-          child: ColoredBox(
+          child: Material(
             color: AppColors.background,
             child: Column(
               children: [

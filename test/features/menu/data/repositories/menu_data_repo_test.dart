@@ -29,12 +29,10 @@ void main() {
 
   group('MenuDataRepo successful cases', () {
     test('converts ApiMenuData to MenuData correctly', () async {
-      when(
-        () => mockApiService.fetchMenuData(),
-      ).thenAnswer((_) async => createTestApiMenuData());
-      when(
-        () => mockMenuDataBox.put('menu', any<MenuData>()),
-      ).thenAnswer((_) async {});
+      when(() => mockApiService.fetchMenuData())
+          .thenAnswer((_) async => createTestApiMenuData());
+      when(() => mockMenuDataBox.put('menu', any<MenuData>()))
+          .thenAnswer((_) async {});
 
       final result = await repository.getMenuData();
 
@@ -47,12 +45,10 @@ void main() {
   test(
     'cache write failure still returns the successful API response',
     () async {
-      when(
-        () => mockApiService.fetchMenuData(),
-      ).thenAnswer((_) async => createTestApiMenuData());
-      when(
-        () => mockMenuDataBox.put('menu', any<MenuData>()),
-      ).thenThrow(StateError('disk full'));
+      when(() => mockApiService.fetchMenuData())
+          .thenAnswer((_) async => createTestApiMenuData());
+      when(() => mockMenuDataBox.put('menu', any<MenuData>()))
+          .thenThrow(StateError('disk full'));
       final result = await repository.getMenuData(allowCache: false);
       expect(result.products.first.name, 'Тирамису');
     },
@@ -63,9 +59,8 @@ void main() {
       'when no internet and cache exists, should return cached data',
       () async {
         mockApiService.mockMenuDataNoInternetError();
-        when(
-          () => mockMenuDataBox.get('menu'),
-        ).thenReturn(createTestMenuData());
+        when(() => mockMenuDataBox.get('menu'))
+            .thenReturn(createTestMenuData());
 
         final result = await repository.getMenuData();
 
@@ -96,20 +91,17 @@ void main() {
       );
     });
 
-    test(
-      'timeout falls back to persisted data, but manual refresh reports failure',
-      () async {
-        mockApiService.mockMenuDataApiTimeoutError();
-        final cached = createTestMenuData();
-        when(() => mockMenuDataBox.get('menu')).thenReturn(cached);
-        expect(await repository.getMenuData(), same(cached));
-        await expectLater(
-          repository.getMenuData(allowCache: false),
-          throwsA(isA<ApiTimeoutException>()),
-        );
-        verify(() => mockMenuDataBox.get('menu')).called(1);
-      },
-    );
+    test('timeout falls back to persisted data, but manual refresh reports failure', () async {
+      mockApiService.mockMenuDataApiTimeoutError();
+      final cached = createTestMenuData();
+      when(() => mockMenuDataBox.get('menu')).thenReturn(cached);
+      expect(await repository.getMenuData(), same(cached));
+      await expectLater(
+        repository.getMenuData(allowCache: false),
+        throwsA(isA<ApiTimeoutException>()),
+      );
+      verify(() => mockMenuDataBox.get('menu')).called(1);
+    });
 
     test('throws ApiException on server error', () async {
       mockApiService.mockMenuDataServerError();

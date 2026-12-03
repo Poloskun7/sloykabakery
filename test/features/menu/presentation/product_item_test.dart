@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sloykabakery/features/menu/presentation/widgets/product_item.dart';
+
 import '../../../../testing/models/test_product_item.dart';
 import '../../../../testing/vitrine_test_support.dart';
 

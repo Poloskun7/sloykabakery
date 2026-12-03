@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../domain/cafe.dart';
 import '../providers/cafes_repo_provider.dart';
 
