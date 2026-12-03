@@ -1,5 +1,7 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../core/themes/colors.dart';
 import '../../../../core/themes/dimens.dart';
 

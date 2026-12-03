@@ -28,7 +28,7 @@ The app uses Riverpod for state, GoRouter for navigation, Dio for API requests, 
 
 ## Run locally
 
-Use Flutter **3.41.7**, the version pinned by CI. Android requires API 26 or later. iOS requires iOS 15 or later and Xcode with CocoaPods for local builds.
+Use Flutter **3.50.1**, the version pinned by CI. Android requires API 26 or later. iOS requires iOS 15 or later and Xcode with CocoaPods for local builds.
 
 ```sh
 flutter pub get --enforce-lockfile

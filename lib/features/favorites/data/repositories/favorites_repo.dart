@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+
 import '../../../../core/exceptions.dart';
 
 class FavoritesRepo {

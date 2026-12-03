@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sloykabakery/features/favorites/presentation/view_models/favorites_view_model.dart';
 import 'package:sloykabakery/features/menu/domain/product.dart';
+
 import '../../../testing/vitrine_test_support.dart';
 
 class ControlledFavorites extends MemoryFavoritesRepo {

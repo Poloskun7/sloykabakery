@@ -29,12 +29,10 @@ void main() {
 
   group('CafeRepo successful cases', () {
     test('converts ApiCafe to Cafe correctly', () async {
-      when(
-        () => mockApiService.fetchCafes(),
-      ).thenAnswer((_) async => createTestApiCafes());
-      when(
-        () => mockCafeBox.put('cafe', any<List<Cafe>>()),
-      ).thenAnswer((_) async {});
+      when(() => mockApiService.fetchCafes())
+          .thenAnswer((_) async => createTestApiCafes());
+      when(() => mockCafeBox.put('cafe', any<List<Cafe>>()))
+          .thenAnswer((_) async {});
 
       final result = await repository.getCafes();
 
@@ -49,12 +47,10 @@ void main() {
   test(
     'cache write failure still returns the successful API response',
     () async {
-      when(
-        () => mockApiService.fetchCafes(),
-      ).thenAnswer((_) async => createTestApiCafes());
-      when(
-        () => mockCafeBox.put('cafe', any<List<Cafe>>()),
-      ).thenThrow(StateError('disk full'));
+      when(() => mockApiService.fetchCafes())
+          .thenAnswer((_) async => createTestApiCafes());
+      when(() => mockCafeBox.put('cafe', any<List<Cafe>>()))
+          .thenThrow(StateError('disk full'));
       final result = await repository.getCafes(allowCache: false);
       expect(result.first.address, 'Mockoy');
     },
@@ -108,21 +104,18 @@ void main() {
       expect(() => repository.getCafes(), throwsA(isA<ApiTimeoutException>()));
     });
 
-    test(
-      'timeout falls back to persisted data, but manual refresh reports failure',
-      () async {
-        mockApiService.mockCafesApiTimeoutError();
-        final cached = createTestCafes();
-        when(() => mockCafeBox.get('cafe')).thenReturn(cached);
-        final result = await repository.getCafes();
-        expect(result.map((cafe) => cafe.id), cached.map((cafe) => cafe.id));
-        await expectLater(
-          repository.getCafes(allowCache: false),
-          throwsA(isA<ApiTimeoutException>()),
-        );
-        verify(() => mockCafeBox.get('cafe')).called(1);
-      },
-    );
+    test('timeout falls back to persisted data, but manual refresh reports failure', () async {
+      mockApiService.mockCafesApiTimeoutError();
+      final cached = createTestCafes();
+      when(() => mockCafeBox.get('cafe')).thenReturn(cached);
+      final result = await repository.getCafes();
+      expect(result.map((cafe) => cafe.id), cached.map((cafe) => cafe.id));
+      await expectLater(
+        repository.getCafes(allowCache: false),
+        throwsA(isA<ApiTimeoutException>()),
+      );
+      verify(() => mockCafeBox.get('cafe')).called(1);
+    });
 
     test('throws ApiException on server error', () async {
       mockApiService.mockCafesServerError();
