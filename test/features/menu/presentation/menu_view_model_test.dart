@@ -23,9 +23,8 @@ void main() {
     await model.refresh();
     expect(model.state.selectedCategoryId, initial.categories.first.id);
 
-    when(
-      () => repo.getMenuData(allowCache: false),
-    ).thenAnswer((_) async => MenuData(categories: [], products: []));
+    when(() => repo.getMenuData(allowCache: false))
+        .thenAnswer((_) async => MenuData(categories: [], products: []));
     await model.refresh();
     expect(model.getCategories(), isEmpty);
     expect(model.getProductsByCategory(), isEmpty);

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -11,6 +11,7 @@ import 'package:sloykabakery/features/favorites/presentation/providers/favorites
 import 'package:sloykabakery/features/menu/data/repositories/menu_data_repo.dart';
 import 'package:sloykabakery/features/menu/presentation/providers/menu_data_repo_provider.dart';
 import 'package:sloykabakery/features/menu/presentation/widgets/product_item.dart';
+
 import '../testing/fakes/mock_menu_data_repo.dart';
 import '../testing/models/test_exceptions.dart';
 import '../testing/models/test_menu_data.dart';
@@ -46,9 +47,8 @@ void main() {
 void registerMenuFlowTests() {
   testWidgets('guest sees home screen', (tester) async {
     final repo = MockMenuDataRepo();
-    when(
-      () => repo.getMenuData(),
-    ).thenAnswer((_) async => createTestMenuData());
+    when(() => repo.getMenuData())
+        .thenAnswer((_) async => createTestMenuData());
     await _pumpApp(tester, repo);
     expect(find.text('ВКУСНО ЖИТЬ В СВОЁМ РИТМЕ'), findsOneWidget);
     expect(find.text('Слой за\nслоем.'), findsOneWidget);
@@ -57,9 +57,8 @@ void registerMenuFlowTests() {
 
   testWidgets('guest goes to the menu screen', (tester) async {
     final repo = MockMenuDataRepo();
-    when(
-      () => repo.getMenuData(),
-    ).thenAnswer((_) async => createTestMenuData());
+    when(() => repo.getMenuData())
+        .thenAnswer((_) async => createTestMenuData());
     await _pumpApp(tester, repo);
     await tester.tap(find.text('Меню'));
     await tester.pumpAndSettle();
@@ -76,9 +75,8 @@ void registerMenuFlowTests() {
     await tester.tap(find.text('Меню'));
     await tester.pumpAndSettle();
     expect(find.text('Меню пока недоступно'), findsOneWidget);
-    when(
-      () => repo.getMenuData(),
-    ).thenAnswer((_) async => createTestMenuData());
+    when(() => repo.getMenuData())
+        .thenAnswer((_) async => createTestMenuData());
     await tester.ensureVisible(find.text('Повторить'));
     await tester.tap(find.text('Повторить'));
     await tester.pumpAndSettle();
@@ -90,9 +88,8 @@ void registerMenuFlowTests() {
     tester,
   ) async {
     final repo = MockMenuDataRepo();
-    when(
-      () => repo.getMenuData(),
-    ).thenAnswer((_) async => createTestMenuData());
+    when(() => repo.getMenuData())
+        .thenAnswer((_) async => createTestMenuData());
     await _pumpApp(tester, repo);
     await tester.tap(find.text('Меню'));
     await tester.pumpAndSettle();

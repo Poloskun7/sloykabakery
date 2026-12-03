@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../core/themes/dimens.dart';
 import '../../domain/product.dart';
 import 'product_item.dart';

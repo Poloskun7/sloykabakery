@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -11,6 +12,7 @@ import 'package:sloykabakery/features/cafes/data/repositories/cafe_repo.dart';
 import 'package:sloykabakery/features/cafes/domain/cafe.dart';
 import 'package:sloykabakery/features/cafes/presentation/providers/cafes_repo_provider.dart';
 import 'package:sloykabakery/features/cafes/presentation/providers/cafes_provider.dart';
+
 import '../testing/fakes/mock_menu_data_repo.dart';
 import '../testing/models/test_menu_data.dart';
 import '../testing/models/test_cafe.dart';
@@ -29,9 +31,8 @@ void main() {
       await model.loadMenuData();
       model.selectCategory(data.categories.last.id);
       final response = Completer<MenuData>();
-      when(
-        () => repo.getMenuData(allowCache: false),
-      ).thenAnswer((_) => response.future);
+      when(() => repo.getMenuData(allowCache: false))
+          .thenAnswer((_) => response.future);
       final first = model.refresh();
       final second = model.refresh();
       expect(identical(first, second), isTrue);
@@ -44,9 +45,8 @@ void main() {
       await expectation;
       expect(model.state.menuData, same(data));
       expect(model.state.selectedCategoryId, data.categories.last.id);
-      when(
-        () => repo.getMenuData(allowCache: false),
-      ).thenAnswer((_) async => data);
+      when(() => repo.getMenuData(allowCache: false))
+          .thenAnswer((_) async => data);
       await model.refresh();
       verify(() => repo.getMenuData(allowCache: false)).called(2);
     },
@@ -65,9 +65,8 @@ void main() {
       await container.read(cafesProvider.future);
       final notifier = container.read(cafesProvider.notifier);
       final response = Completer<List<Cafe>>();
-      when(
-        () => repo.getCafes(allowCache: false),
-      ).thenAnswer((_) => response.future);
+      when(() => repo.getCafes(allowCache: false))
+          .thenAnswer((_) => response.future);
       final first = notifier.refresh();
       expect(identical(first, notifier.refresh()), isTrue);
       expect(container.read(cafesProvider).value, same(data));

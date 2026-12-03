@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
+
 import '../../data/repositories/favorites_repo.dart';
 import '../view_models/favorites_view_model.dart';
 

@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,10 +19,31 @@ import 'package:sloykabakery/features/cafes/presentation/view_models/cafes_view_
 import 'package:sloykabakery/features/cafes/presentation/cafes_screen.dart';
 import 'package:sloykabakery/features/cafes/presentation/providers/cafes_provider.dart';
 import 'package:sloykabakery/features/favorites/presentation/providers/favorites_provider.dart';
+
 import '../testing/fakes/mock_menu_data_repo.dart';
 import '../testing/vitrine_test_support.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    // Load the fonts before mounting the first widget tree.
+    final font = FontLoader('GolosText');
+    for (final weight in [
+      'Regular',
+      'Medium',
+      'SemiBold',
+      'Bold',
+      'ExtraBold',
+      'Black',
+    ]) {
+      font.addFont(rootBundle.load('assets/fonts/GolosText-$weight.ttf'));
+    }
+    await font.load();
+    final icons = FontLoader('MaterialIcons')
+      ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+    await icons.load();
+  });
+
   for (final (width, textScale) in [(320.0, 1.0), (390.0, 1.0), (320.0, 2.0)]) {
     testWidgets(
       'Vitrine navigation, search and cafes at width $width, scale $textScale',
@@ -30,21 +52,6 @@ void main() {
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
-        final font = FontLoader('GolosText');
-        for (final weight in [
-          'Regular',
-          'Medium',
-          'SemiBold',
-          'Bold',
-          'ExtraBold',
-          'Black',
-        ]) {
-          font.addFont(rootBundle.load('assets/fonts/GolosText-$weight.ttf'));
-        }
-        await font.load();
-        final icons = FontLoader('MaterialIcons')
-          ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
-        await icons.load();
         final repo = MockMenuDataRepo();
         when(() => repo.getMenuData()).thenAnswer(
           (_) async => MenuData(
@@ -104,9 +111,8 @@ void main() {
                 debugShowCheckedModeBanner: false,
                 theme: appTheme(),
                 builder: (context, child) => MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(textScaler: TextScaler.linear(textScale)),
+                  data: MediaQuery.of(context)
+                      .copyWith(textScaler: TextScaler.linear(textScale)),
                   child: child!,
                 ),
                 routerConfig: router,

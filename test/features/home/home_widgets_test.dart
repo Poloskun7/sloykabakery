@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:sloykabakery/features/menu/presentation/providers/menu_data_repo_provider.dart';
 import 'package:sloykabakery/features/favorites/presentation/providers/favorites_provider.dart';
+
 import '../../../testing/fakes/mock_menu_data_repo.dart';
 import '../../../testing/models/test_menu_data.dart';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sloykabakery/features/home/presentation/widgets/home_category_tiles.dart';
@@ -18,9 +20,8 @@ void main() {
   testWidgets('Tapping the featured dish opens its details', (tester) async {
     final product = TestProducts.testProduct();
     final menu = MockMenuDataRepo();
-    when(
-      () => menu.getMenuData(),
-    ).thenAnswer((_) async => createTestMenuData());
+    when(() => menu.getMenuData())
+        .thenAnswer((_) async => createTestMenuData());
     final router = GoRouter(
       routes: [
         GoRoute(
